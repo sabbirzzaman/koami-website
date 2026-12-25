@@ -135,7 +135,14 @@ four pills. **Facts, not user numbers:**
 Tags at the bottom of each card, like the reference: _Works offline_, _Loans both ways_, _Locked pockets_,
 _Bills and paydays_. No links to other pages, so no arrows.
 
-### Part 3. Closing panel
+### Part 3. Ask a chat, or just look
+
+One question, answered twice: an AI chat asks for your numbers first, Koami already has them. Three
+questions to pick: what's left today, who owes you, where May went. **Rules:** no product names, never "AI
+can't", the chat is marked as an example, and Kimo never looks like a chat himself, because Ask Kimo isn't
+real yet.
+
+### Part 4. Closing panel
 
 > **Money, made friendly.**
 > Koami is coming to iPhone first, then Android. Leave your email and Kimo will tell you.
@@ -235,7 +242,8 @@ src/
 - [ ] **8. Privacy, Terms, Support.** The legal text comes from you.
 - [ ] **9. Check:** keyboard, screen reader, contrast, 200% text, Reduce Motion, 360px phones, Lighthouse
       95+, and every claim against section 2.
-- [ ] **10. Go live** on `koami.app`.
+- [x] **10. Go live** on `koami.app`: done early, on 2026-12-25. Vercel project `koami-website`; every push to
+      `main` goes live. DNS is in Cloudflare: two CNAME records, "DNS only". `www` redirects to `koami.app`.
 
 ---
 

@@ -104,6 +104,42 @@ export const copy = {
     note: "You spent $165 less than in April.",
     tags: ["By category", "Search anything", "Weekly check-in"],
   },
+  compare: {
+    title: "Ask a chat, or just look",
+    lead: "Pick a question and see both answers.",
+    pick: "Question to compare",
+    chat: "An AI chat",
+    example: "Example",
+    there: "Already there",
+    questions: [
+      {
+        ask: "What can I spend today?",
+        reply:
+          "Happy to help! What came in this month, what are your bills, and how much do you want to save?",
+      },
+      {
+        ask: "Who still owes me money?",
+        reply:
+          "I can help you keep track. Who did you lend to, how much, and when is it due?",
+      },
+      {
+        ask: "Where did my money go in May?",
+        reply:
+          "Paste what you spent in May and I’ll sort it into categories for you.",
+      },
+    ],
+    /** Kimo's sign in words, for screen readers. */
+    today: "$40 for today.",
+    /** The app's own words. */
+    back: {
+      title: "Coming back to you",
+      owes: "owes",
+      paid: "paid",
+      due: "Due tomorrow",
+    },
+    went: "Where it went",
+    fair: "AI chats are great for advice. Koami keeps track, so the answer is already there.",
+  },
   closing: {
     titleStart: "Money, made",
     titleEnd: "friendly",

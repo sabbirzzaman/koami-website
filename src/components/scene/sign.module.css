@@ -164,6 +164,11 @@
   }
 }
 
+.still .amount,
+.still .labels > * {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amount,
   .labels > * {

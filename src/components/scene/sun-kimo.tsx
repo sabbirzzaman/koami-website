@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { makeHop } from "@/components/kimo/hops";
-import { Kimo } from "@/components/kimo/kimo";
 import { onKimoMoment } from "@/components/kimo/moments";
-import { Sign } from "./sign";
+import { KimoWithSign } from "./kimo-with-sign";
 import styles from "./scene.module.css";
 
 const LAUGH_MS = 1600;
@@ -36,17 +35,7 @@ export function SunKimo() {
   return (
     <div className={styles.kimo}>
       <div ref={body} className={styles.body}>
-        <Sign />
-        <Kimo face={laughing ? "laughing" : "hello"} className="block w-full">
-          {/* The arm that holds the sign. */}
-          <path
-            d="M25 73C15 81 2 81 -9 75"
-            fill="none"
-            stroke="#f2b93b"
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-        </Kimo>
+        <KimoWithSign face={laughing ? "laughing" : "hello"} />
       </div>
     </div>
   );
