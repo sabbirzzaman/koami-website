@@ -300,7 +300,8 @@ src/
 - [x] **15. Real screenshots** in step 13's frames, taken on the simulator with an example month. Take them again if
       Home, Loans or Your month change before the release.
 - [ ] **16. Finish Privacy and Terms:** decisions 1 and 2, then your OK on the texts.
-- [ ] **17. `hello@koami.app` has to receive mail.** It can only send now. Free forwarding in Cloudflare does it.
+- [ ] **17. `hello@koami.app` has to receive mail.** Cloudflare forwards it to Gmail since 2026-12-26. Tick this
+      when a test mail has arrived. Answers still go out from Gmail's own address.
 
 ### C. Launch day
 

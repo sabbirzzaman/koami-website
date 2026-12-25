@@ -43,7 +43,7 @@ export const privacy = {
       title: "The app store and email",
       text: [
         "Apple and Google show us download numbers. If you chose to share crash reports with app developers, we can see those too, without your name.",
-        "If you write to us, we have your address and your message, and we use them to answer you.",
+        "If you write to us, we have your address and your message, and we use them to answer you. Cloudflare passes that mail on to us and Google (Gmail) stores it.",
       ],
     },
     {
