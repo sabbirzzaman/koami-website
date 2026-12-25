@@ -1,26 +1,84 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--font-nunito);
+  --font-heading: var(--font-nunito);
+  --font-hand: var(--font-caveat-brush);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-ledge: var(--primary-ledge);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.7);
+  --radius-lg: calc(var(--radius) * 0.9); /* buttons, 18px */
+  --radius-xl: var(--radius); /* cards, 20px */
+  --radius-2xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* The app's own colors (lib/app/theme/sprout_colors.dart). Light only, like the app. */
+:root {
+  color-scheme: light;
+  --radius: 1.25rem;
+
+  --background: #fafaf7;
+  --foreground: #111613;
+  --card: #ffffff;
+  --card-foreground: #111613;
+  --popover: #ffffff;
+  --popover-foreground: #111613;
+  --primary: #15803d;
+  --primary-foreground: #ffffff;
+  --primary-ledge: #0e5a2b;
+  --secondary: #eaf6ee;
+  --secondary-foreground: #134e2a;
+  --muted: #f1f2ee;
+  --muted-foreground: #5e6660;
+  --soft-foreground: #3b4540; /* longer text on the scene */
+  --accent: #eaf6ee;
+  --accent-foreground: #134e2a;
+  --destructive: #b42318;
+  --border: #e8eae5;
+  --input: #cfd3cc;
+  --ring: #22b066;
+
+  /*
+   * The scene: the crest of the hill from the top of the screen, and Kimo's
+   * size. On a narrow screen the width decides, so his sign fits beside him.
+   */
+  --horizon: 76svh;
+  --kimo: min(30svh, 54vw);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans motion-safe:scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }

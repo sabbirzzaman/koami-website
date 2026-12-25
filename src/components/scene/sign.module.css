@@ -1,0 +1,172 @@
+/*
+ * A whole number, so the browser counts through every dollar on the way down.
+ * It has to inherit: the text is drawn by .amount::after.
+ */
+@property --amount {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Measured in Kimo's own 120×120 grid, so the two always fit together. */
+.sign {
+  --unit: calc(var(--kimo) / 120);
+  --count: 2.7s 1s both;
+
+  position: absolute;
+  top: calc(var(--unit) * 20);
+  left: calc(var(--unit) * -45);
+  width: calc(var(--unit) * 65);
+  height: calc(var(--unit) * 100);
+  rotate: -4deg;
+}
+
+/* The pole, down behind the hill. */
+.sign::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--unit) * 30);
+  bottom: 0;
+  left: calc(50% - var(--unit) * 2);
+  width: calc(var(--unit) * 4);
+  background: #b98a52;
+}
+
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--unit) * 41);
+  border: calc(var(--unit) * 1.6) solid #e0b978;
+  border-radius: calc(var(--unit) * 8);
+  background: #fffdf6;
+  line-height: 1;
+}
+
+.amount {
+  --amount: var(--left);
+
+  color: var(--primary);
+  font-size: calc(var(--unit) * 22);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  animation: count var(--count);
+}
+
+.amount::after {
+  counter-reset: amount var(--amount);
+  content: "$" counter(amount);
+}
+
+.labels {
+  display: grid;
+  margin-top: calc(var(--unit) * 1.5);
+  color: var(--soft-foreground);
+  font-size: calc(var(--unit) * 8.5);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.labels > * {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.first,
+.second,
+.third {
+  opacity: 0;
+}
+
+.first {
+  animation: first var(--count);
+}
+.second {
+  animation: second var(--count);
+}
+.third {
+  animation: third var(--count);
+}
+.last {
+  animation: last var(--count);
+}
+
+@keyframes count {
+  0%,
+  15% {
+    --amount: var(--start);
+    transform: none;
+  }
+  26%,
+  48% {
+    --amount: var(--after-bills);
+    transform: none;
+  }
+  20%,
+  53% {
+    transform: scale(1.1);
+  }
+  59%,
+  100% {
+    --amount: var(--left);
+    transform: none;
+  }
+}
+
+@keyframes first {
+  0%,
+  16% {
+    opacity: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes second {
+  0%,
+  18%,
+  53%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  49% {
+    opacity: 1;
+  }
+}
+
+@keyframes third {
+  0%,
+  51%,
+  86%,
+  100% {
+    opacity: 0;
+  }
+  55%,
+  82% {
+    opacity: 1;
+  }
+}
+
+@keyframes last {
+  0%,
+  84% {
+    opacity: 0;
+  }
+  88%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amount,
+  .labels > * {
+    animation: none;
+  }
+}

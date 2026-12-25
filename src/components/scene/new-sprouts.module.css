@@ -1,0 +1,25 @@
+.sprout {
+  --unit: calc(var(--kimo) / 120);
+
+  position: absolute;
+  bottom: calc(100% - var(--horizon) - var(--unit) * var(--y));
+  left: calc(50% + var(--unit) * var(--x));
+  width: calc(var(--unit) * 20);
+  overflow: visible;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  animation: sprout 520ms cubic-bezier(0.3, 1.7, 0.5, 1) both;
+  animation-delay: calc(180ms + var(--order) * 90ms);
+}
+
+@keyframes sprout {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout {
+    animation: none;
+  }
+}

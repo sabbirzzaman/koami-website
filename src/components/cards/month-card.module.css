@@ -1,0 +1,16 @@
+/* Fills as the card comes into view; simply full where that isn't supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fill {
+      animation: fill ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: translateX(-100%);
+  }
+}

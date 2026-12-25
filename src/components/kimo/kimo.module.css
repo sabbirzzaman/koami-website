@@ -1,0 +1,75 @@
+/* Timings from the app (sprout_avatar.dart): one 3.6s cycle, busy in the first second. */
+.leaves {
+  transform-origin: 60px 36px;
+  animation: sway 3.6s ease-in-out infinite;
+  animation-delay: var(--kimo-offset, 0s);
+}
+
+.eyes {
+  transform-origin: 60px 66px;
+  animation: blink 3.6s linear infinite;
+  animation-delay: var(--kimo-offset, 0s);
+}
+
+.pupil {
+  translate: calc(var(--look-x, 0) * 2.5px) calc(var(--look-y, 0) * 2.5px);
+  transition: translate 180ms ease-out;
+}
+
+/* He greets three times and then leaves you alone. */
+.wave {
+  transform-origin: 98px 62px;
+  animation: wave 3.6s ease-in-out 3;
+  animation-delay: var(--kimo-delay, 0s);
+}
+
+@keyframes sway {
+  8.3% {
+    transform: rotate(-5deg);
+  }
+  18% {
+    transform: rotate(4deg);
+  }
+  27.8%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  88.9%,
+  92.8%,
+  100% {
+    transform: none;
+  }
+  90.8% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes wave {
+  5%,
+  16.1% {
+    transform: rotate(-24deg);
+  }
+  10.5%,
+  21.7% {
+    transform: rotate(14deg);
+  }
+  27.8%,
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaves,
+  .eyes,
+  .wave {
+    animation: none;
+  }
+  .pupil {
+    transition: none;
+  }
+}

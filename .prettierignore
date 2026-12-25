@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+# Managed by `next dev`
+AGENTS.md
+# Installed agent skills, not our code
+.agents
+.claude
+skills-lock.json

@@ -1,0 +1,164 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#eaf5f0, #fdf8ea var(--horizon));
+}
+
+/* The light around him: flat rings, no blur. */
+.halo {
+  position: absolute;
+  top: calc(var(--horizon) - var(--kimo) * 0.2);
+  left: 50%;
+  width: calc(var(--kimo) * 3.4);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    #ffedbd 0 48%,
+    #fff2d0 48.2% 73%,
+    #fff7e2 73.2% 99.7%,
+    transparent
+  );
+  animation: rise 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.land {
+  position: absolute;
+  top: var(--horizon);
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--horizon));
+  overflow: visible;
+}
+
+.sun {
+  position: absolute;
+  /* His smile clears the hill; the rest of him is behind it. */
+  top: calc(var(--horizon) - var(--kimo) * 0.82);
+  left: 50%;
+  width: var(--kimo);
+  translate: -50% 0;
+}
+
+.kimo {
+  --kimo-delay: 1.2s;
+
+  animation: rise 1.4s cubic-bezier(0.25, 1.25, 0.4, 1) both;
+}
+
+.body {
+  position: relative;
+  transform-origin: 50% 100%;
+}
+
+.cloud {
+  position: absolute;
+  animation: drift 48s ease-in-out infinite alternate;
+}
+
+.cloudOne {
+  top: 12svh;
+  left: 6vw;
+  width: clamp(90px, 13vw, 200px);
+}
+
+.cloudTwo {
+  top: 38svh;
+  left: 15vw;
+  width: clamp(60px, 8vw, 120px);
+  animation-duration: 64s;
+  animation-direction: alternate-reverse;
+}
+
+.cloudThree {
+  top: 9svh;
+  right: 9vw;
+  width: clamp(70px, 9vw, 140px);
+  animation-duration: 58s;
+  animation-direction: alternate-reverse;
+}
+
+.cloudFour {
+  top: 34svh;
+  right: 5vw;
+  width: clamp(80px, 12vw, 190px);
+}
+
+/* He sets behind the hill as you scroll, so the page reads clearly over the sky. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sun {
+      animation: set linear both;
+      animation-timeline: scroll(root);
+      animation-range: 10svh 80svh;
+    }
+  }
+  /* Without the movement he fades, so his sign doesn't stick out behind the cards. */
+  @media (prefers-reduced-motion: reduce) {
+    .sun {
+      animation: fade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 10svh 80svh;
+    }
+  }
+}
+
+/* No room beside the title: two clouds, clear of Kimo and his sign. */
+@media (max-width: 1100px) {
+  .cloudOne,
+  .cloudThree {
+    display: none;
+  }
+  .cloudTwo {
+    top: 46svh;
+    left: 3vw;
+  }
+  .cloudFour {
+    top: 53svh;
+    right: 7vw;
+    width: clamp(70px, 11vw, 120px);
+  }
+}
+
+/* Short phones: the button sits where this cloud would be. */
+@media (max-width: 1100px) and (max-height: 600px) {
+  .cloudTwo {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(70%);
+  }
+}
+
+@keyframes set {
+  to {
+    transform: translateY(90%);
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(6vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .kimo,
+  .cloud {
+    animation: none;
+  }
+}

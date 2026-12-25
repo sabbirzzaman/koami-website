@@ -1,0 +1,144 @@
+/* They come up from behind their pills, one after another, while the sign counts. */
+.arrive {
+  transform-origin: 50% 100%;
+  animation: arrive 620ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(1s + var(--order) * 160ms);
+}
+
+.kimo {
+  transform-origin: 50% 100%;
+}
+
+.coin {
+  transform-origin: 112px 66px;
+}
+
+.plant {
+  transform-origin: 106px 80px;
+}
+
+/* Tosses the coin, which turns three times on the way. */
+.flip {
+  animation: lean 900ms ease-in-out;
+}
+.flip .coin {
+  animation: flip 900ms linear;
+}
+
+.wave {
+  animation: lean 900ms ease-in-out;
+}
+.wave [data-part="wave"] {
+  animation: wave-big 900ms ease-in-out;
+}
+
+.grow {
+  animation: lean 900ms ease-in-out;
+}
+.grow .plant {
+  animation: grow 900ms ease-in-out;
+}
+
+/* A jump, with the backpack a beat behind him. */
+.jump {
+  animation: jump 760ms;
+}
+.jump .pack {
+  animation: lag 760ms;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(62%) scale(0.6);
+  }
+}
+
+@keyframes lean {
+  20% {
+    transform: scale(1.05, 0.92);
+  }
+  50% {
+    transform: scale(0.97, 1.05);
+  }
+}
+
+@keyframes flip {
+  16.7% {
+    transform: translateY(-29px) scaleX(-1);
+  }
+  33.3% {
+    transform: translateY(-46px) scaleX(1);
+  }
+  50% {
+    transform: translateY(-52px) scaleX(-1);
+  }
+  66.7% {
+    transform: translateY(-46px) scaleX(1);
+  }
+  83.3% {
+    transform: translateY(-29px) scaleX(-1);
+  }
+}
+
+@keyframes wave-big {
+  15%,
+  45%,
+  75% {
+    transform: rotate(-34deg);
+  }
+  30%,
+  60% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes grow {
+  15% {
+    transform: scale(1.1, 0.3);
+  }
+  55% {
+    transform: scale(1.45);
+  }
+  75% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes jump {
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  15% {
+    transform: translateY(2%) scale(1.07, 0.88);
+    animation-timing-function: ease-out;
+  }
+  48% {
+    transform: translateY(-26%) scale(0.96, 1.06);
+    animation-timing-function: ease-in;
+  }
+  82% {
+    transform: scale(1.05, 0.93);
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes lag {
+  30% {
+    transform: translateY(7px);
+  }
+  65% {
+    transform: translateY(-9px);
+  }
+  88% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive,
+  .kimo,
+  .kimo * {
+    animation: none !important;
+  }
+}
