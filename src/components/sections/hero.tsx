@@ -64,7 +64,9 @@ export function Hero() {
           )}
         </div>
         {!isLaunched && (
-          <p className="mt-4 font-bold text-soft-foreground">{hero.soon}</p>
+          <p className="mt-4 font-bold text-soft-foreground max-sm:[@media(max-height:620px)]:hidden">
+            {hero.soon}
+          </p>
         )}
       </div>
       <TapKimo label={hero.sayHi} />
