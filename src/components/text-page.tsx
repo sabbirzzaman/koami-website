@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { KimoFaceName } from "@/components/kimo/faces";
 import { Kimo } from "@/components/kimo/kimo";
 import { SiteFooter } from "@/components/site-footer";
+import { TopBar } from "@/components/top-bar";
 import { copy } from "@/content/copy";
 
 const link =
@@ -45,15 +45,8 @@ export function TextPage({
 
   return (
     <>
-      <div className="mx-auto max-w-2xl px-5 pt-5 pb-8 sm:px-8">
-        <header>
-          <Link
-            href="/"
-            className={`inline-block py-1 text-2xl font-black tracking-tight ${link}`}
-          >
-            {copy.brand}
-          </Link>
-        </header>
+      <TopBar />
+      <div className="mx-auto max-w-2xl px-5 pb-8 sm:px-8">
         <main className="pt-12 text-lg font-semibold text-pretty text-soft-foreground">
           <Kimo face={face} className="w-20" />
           <h1 className="mt-4 text-[clamp(2.5rem,8vw,3rem)] leading-tight font-black tracking-tight text-foreground">

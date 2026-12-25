@@ -1,13 +1,11 @@
 /**
- * The one place to change on launch day. While both are empty the site says
- * "coming soon"; fill one in and its button appears everywhere.
+ * The store links, and the only place to change them. "#" until the real ones
+ * exist; leave one empty ("") to hide that store's button everywhere.
  */
 export const launch = {
-  /** Only the number from the App Store link, like "1234567890". */
-  appStoreId: "",
-  /** The whole Google Play link. */
-  playStoreUrl: "",
+  appStore: "#",
+  playStore: "#",
 };
 
-export const appStoreUrl =
-  launch.appStoreId && `https://apps.apple.com/app/id${launch.appStoreId}`;
+/** The number in the App Store link, for Safari's own "Open in App Store" bar. */
+export const appStoreId = launch.appStore.match(/\/id(\d+)/)?.[1];

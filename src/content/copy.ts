@@ -9,6 +9,14 @@ export const copy = {
     description:
       "Know what you can spend today. Koami keeps your bills and savings aside, remembers who owes you, and never asks for your bank login.",
   },
+  topBar: {
+    label: "On this site",
+    links: [
+      { href: "/#inside", name: "What’s inside" },
+      { href: "/#questions", name: "Questions" },
+    ],
+    get: "Get Koami",
+  },
   hero: {
     titleStart: "Know what you can",
     titleEnd: "spend today",
@@ -24,14 +32,17 @@ export const copy = {
     /** The sign in words, for screen readers. */
     signInWords: (cameIn: string, bills: string, saved: string, left: string) =>
       `For example, with ${cameIn} in, ${bills} of bills and ${saved} for savings, you have ${left} for today.`,
-    inside: "See what’s inside",
-    soon: "Coming soon to iPhone",
     facts: {
       taps: { number: "2 taps", label: "to add anything" },
       tones: { number: "3 ways", label: "to ask for money back" },
       logins: { number: "0", label: "bank logins" },
       currencies: { number: "152", label: "currencies" },
     },
+  },
+  phones: {
+    title: "This is what you open",
+    lead: "One number for today. Everything else is one tap away.",
+    missing: "Screenshot",
   },
   inside: {
     title: "What’s inside",
@@ -165,14 +176,15 @@ export const copy = {
     ],
     fair: "You still tell Koami what you spend. Kimo does the adding up.",
   },
+  questions: {
+    title: "Before you get it",
+    lead: "What people ask first.",
+    all: "All questions",
+  },
   closing: {
     titleStart: "Money, made",
     titleEnd: "friendly",
-    /** Before the launch, and after it. */
-    soon: "Koami is almost ready. It comes to iPhone first, then Android.",
-    ready: "Start with today’s coffee. Kimo does the adding up.",
-    badge: "Coming soon to the App Store",
-    questions: "Questions? Kimo has answers",
+    lead: "Start with today’s coffee. Kimo does the adding up.",
   },
   stores: { get: "Get Koami for", ios: "iPhone", android: "Android" },
   textPages: {

@@ -1,7 +1,12 @@
-# Koami landing page: the plan
+# Koami website: the plan
 
-**Written:** 2026-12-25, updated the same day for the chosen reference. **Status:** steps 1 to 6 are
-built.
+**Written:** 2026-12-25. **Changed the same day:** this is now the website of a **published app**, not a
+page that announces one.
+
+**Status:** everything in section 8, part A is built, on the `app-website` branch. Next: part B.
+
+**The rule for everything below:** write and design as if Koami is already in the App Store and on Google
+Play. No "coming soon", no waitlist, no "iPhone first".
 
 **Source:** the app's code, README and `audit/plan.md` in `../finance-management`, its rendered test
 screens, and the current build opened in a simulator (splash and welcome screen only; the other
@@ -17,7 +22,7 @@ time money comes in. Kimo, a round yellow character with a sprout on his head, d
 - **The app is Koami, the character is Kimo.** Never swap them. "Sprout" and "Moniko" are old names.
 - **Tagline, already in the app:** "Money, made friendly".
 - **For:** anyone with money coming in: students, salaried people, freelancers, people running a home.
-- **Release order:** iPhone first, then Android. Not in a store yet.
+- **Where to get it:** App Store and Google Play. Until the real links exist, both buttons go to `#`.
 - **Domain:** `koami.app`, managed in Cloudflare.
 
 ### Why someone would pick it
@@ -36,7 +41,8 @@ It gets its own card, and its own character in the hero.
 
 ## 2. What the page may say
 
-The app is pre-release and some screens run on stand-ins, so the page has to stay behind the app.
+The site goes public together with the app, so it may only promise what is in **the version people download**.
+Some app screens still run on stand-ins; those stay out until they are real.
 
 | Works today: say it                                                    | Not real yet: leave it out                               |
 | ---------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -46,8 +52,9 @@ The app is pre-release and some screens run on stand-ins, so the page has to sta
 | Pockets, money-in plan, "keep what's left of each day"                 | Backup, sync, "your data is safe if you lose your phone" |
 | Bills, regular income, Your month, search, own categories              | Leagues, friends, invites                                |
 | Weekly check-in, streaks, daily quests                                 | Koami Pro and its prices                                 |
-| Every country and currency, English and Bangla                         | Bank connection, reading SMS, CSV or PDF export          |
+| Every country and currency, English and Bangla                         | Bank connection, reading SMS, PDF export                 |
 | Works offline and without an account; app lock                         | Dark mode, widgets, Siri                                 |
+| Download your data as Excel or CSV, or delete it all                   | Prices, until decision 3 is made                         |
 
 Three wordings to be careful with:
 
@@ -59,21 +66,19 @@ Three wordings to be careful with:
 
 ---
 
-## 3. What the page is for
+## 3. What the site is for
 
-**One goal: the main button.** No waitlist (decided on 2026-12-25): the app should follow soon, and the site
-and the app are marketed together. One file switches the whole site, `src/content/launch.ts`:
+**One goal: getting the app.** Every marketing post, ad and profile links here, and every part of the page
+ends at the same two buttons.
 
-| Filled in      | What the page shows                                            |
-| -------------- | -------------------------------------------------------------- |
-| nothing        | "Coming soon to iPhone"; the main button goes to what's inside |
-| `appStoreId`   | "Get Koami for iPhone", and Safari's own App Store bar         |
-| `playStoreUrl` | "Get Koami for Android" next to it                             |
-
----------- | --------------------------------------- |
-| `waitlist` | Email field |
-| `ios` | App Store badge, plus email for Android |
-| `both` | Both store badges |
+- **Two buttons, always together:** "Get Koami for iPhone" and "Get Koami for Android". On a phone they sit
+  side by side.
+- **One file holds the links,** `src/content/launch.ts`. Both are `#` for now. Paste the real ones there and
+  every button on the site changes.
+- **When the App Store link is real,** iPhones also show Safari's own "Open in App Store" bar.
+- **`#` never goes public.** While a button goes nowhere, the work stays on the `app-website` branch.
+  It goes to `main`, and so to koami.app, when at least one link is real. If only one store is ready by
+  then, only that button shows.
 
 ---
 
@@ -92,23 +97,39 @@ whole page is three parts: hero, "What's inside" cards, closing panel.
 | The ground is a grid running to the horizon                      | Rows of a planted field running to the horizon, with sprouts  |
 | Big centered title, second line in a playful typeface and tilted | Same, second line hand-drawn in green                         |
 | One handwritten word with a wavy underline                       | Same, on "friendly"                                           |
-| Two buttons side by side                                         | Same, with the app's chunky green button                      |
+| Two buttons side by side                                         | The two store buttons, in the app's chunky green              |
 | Four pixel characters standing on number pills                   | Four small Kimos, each busy with something, standing on facts |
 | 2×2 white cards: icon, title, one line, small tags               | Same, but each card does something when touched               |
-| Pale closing panel with one button                               | Kimo cheering, email field                                    |
+| Pale closing panel with one button                               | Kimo cheering, the two store buttons                          |
 
 **We take the structure and the mood, not the look.** Its purple-to-blue gradients, pixel letters and
 glowing borders belong to that site. Ours come from the app: green, off-white, Kimo yellow, Nunito.
 
 ---
 
-## 5. The page: three parts
+## 5. The site
 
-First-draft copy, in the app's voice.
+Still a short page. Two parts are new, **the app on a phone** and **a few questions**, because people who can
+download it now want to see it and check the basics first.
+
+| Order | Home page part             | State                                      |
+| ----- | -------------------------- | ------------------------------------------ |
+| 0     | Top bar                    | Built                                      |
+| 1     | Hero                       | Built                                      |
+| 2     | See it on a phone          | Built, hidden until the screenshots are in |
+| 3     | What's inside, four cards  | Built                                      |
+| 4     | The old way, or Kimo's way | Built                                      |
+| 5     | A few questions            | Built; the rest is on `/support`           |
+| 6     | Closing panel              | Built                                      |
+| 7     | Footer                     | Built                                      |
+
+### Part 0. Top bar
+
+Koami on the left. On the right: What's inside · Questions · **[ Get Koami ]**. The button goes to the closing
+panel. On a phone only the logo and the button show, and over the hero just the logo. It scrolls away with the page, so the
+scene stays calm.
 
 ### Part 1. Hero (one screen)
-
-Small Koami logo at the top left, nothing else up there.
 
 > # Know what you can
 >
@@ -116,7 +137,7 @@ Small Koami logo at the top left, nothing else up there.
 >
 > Koami counts your bills and savings first, then shows _what’s left for today_.
 >
-> **[ Tell me when it's ready ]** [ See what's inside ]
+> **[ Get Koami for iPhone ]** **[ Get Koami for Android ]**
 
 Behind it Kimo rises over the hills, blinks and looks at the pointer. In front, four small Kimos stand on
 four pills. **Facts, not user numbers:**
@@ -128,7 +149,26 @@ four pills. **Facts, not user numbers:**
 | holding a sprout   | **0** bank logins                |
 | wearing a backpack | **152** currencies               |
 
-### Part 2. "What's inside" (2×2 cards)
+### Part 2. See it on a phone
+
+> ## This is what you open
+>
+> One number for today. Everything else is one tap away.
+
+Three real screens in simple phone frames, standing in the field, with a small Kimo peeking from behind one:
+
+| Screen     | Line under it                              |
+| ---------- | ------------------------------------------ |
+| Home       | What you can spend today                   |
+| Loans      | Who owes you, and when it's due            |
+| Your month | What came in, what went out, what you kept |
+
+- **Real screenshots only,** from the release version, in English and dollars, with the example numbers the
+  rest of the page uses. No debug ribbon, no real person's data.
+- Until those exist, this part is built with empty frames and **stays hidden on the site**.
+- On a phone the three stand in a row you can swipe.
+
+### Part 3. "What's inside" (2×2 cards)
 
 | Card                                     | One line                                         | What you can do in it                                                       |
 | ---------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
@@ -140,36 +180,47 @@ four pills. **Facts, not user numbers:**
 Tags at the bottom of each card, like the reference: _Works offline_, _Loans both ways_, _Locked pockets_,
 _Bills and paydays_. No links to other pages, so no arrows.
 
-### Part 3. The old way, or Kimo's way
+### Part 4. The old way, or Kimo's way
 
 A small table like the one on [moneko.io](https://moneko.io/), but against the old ways instead of other
 apps: pick a notebook, a spreadsheet or your head, and see five everyday jobs next to Koami. **Rules:** no
 product names, only what Koami does today, and say that you still enter your spending yourself.
 
-### Part 4. Closing panel
+### Part 5. A few questions
+
+Four that decide whether someone downloads it, opening in place, with a link to all of them on `/support`:
+
+1. Do I need an account?
+2. Does it connect to my bank?
+3. What does it cost?
+4. Where is my data?
+
+### Part 6. Closing panel
 
 > **Money, made friendly.**
-> Koami is coming to iPhone first, then Android. Leave your email and Kimo will tell you.
+> Start with today's coffee. Kimo does the adding up.
 >
-> [ email ] **[ Tell me ]**
+> **[ Get Koami for iPhone ]** **[ Get Koami for Android ]**
 
-Footer line under it: © Koami · Privacy · Terms · Support.
+Footer under it: © Koami · Questions · Privacy · Terms.
 
-**Dropped from the first plan:** Kimo's three manners, the "Yours, anywhere" section, the questions and the
-phone mockups. The questions move to `/support`.
+**Left out on purpose:** Kimo's three manners, a "Yours, anywhere" part, a blog, and ratings or reviews until
+there are real ones.
 
 ### On a phone
 
-One column. The title stays on two lines, buttons are full width, pills go 2×2 and cards stack. The scene
+One column. The title stays on two lines, the store buttons share one row, pills go 2×2 and cards stack. The scene
 stays, with a smaller Kimo so text never sits on his face.
 
 ### Other pages
 
-| Page                 | Why                                                       | When                                                   |
-| -------------------- | --------------------------------------------------------- | ------------------------------------------------------ |
-| `/privacy`, `/terms` | App stores and the app itself link to them (app plan 3.4) | Before release. Privacy also before the waitlist opens |
-| `/support`           | App Store requires a support link. Has the questions      | Before release                                         |
-| `/delete-account`    | Google Play requires a web page (app plan 3.6)            | Before accounts go live                                |
+| Page              | What it's for                                                                                                                                  | State                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `/support`        | All questions, and our address. The App Store asks for it                                                                                      | Built                                 |
+| `/privacy`        | The app and the website. Both stores ask for it                                                                                                | Draft, needs your OK                  |
+| `/terms`          | What Koami is and isn't                                                                                                                        | Draft, needs your OK                  |
+| `/get`            | **New.** One short link for marketing: sends an iPhone to the App Store and an Android phone to Google Play; a computer gets the closing panel | Needs both links                      |
+| `/delete-account` | Google Play asks for it once the app has accounts                                                                                              | Only if decision 1 is "with accounts" |
 
 ---
 
@@ -197,10 +248,10 @@ stays, with a smaller Kimo so text never sits on his face.
 
 ## 7. How it's built
 
-- Next.js 16 App Router, fully static. Only the cards, the scene's pointer effect and the email form run in
+- Next.js 16 App Router, fully static. Only the cards, the comparison and Kimo's reactions run in
   the browser. Motion is CSS; no animation package needed.
 - The app's colors replace shadcn's defaults in `globals.css`; Nunito replaces Geist.
-- shadcn for button and input, restyled to match the app. The choices in the cards are real radio buttons,
+- shadcn for the button, restyled to match the app. The choices in the cards are real radio buttons,
   so arrow keys and screen readers work by themselves.
 - All copy in one file, so Bangla can come later without touching the layout.
 - Kimo is one SVG component, redrawn from the app's `sprout_avatar_painter.dart` (a 120×120 grid). The
@@ -208,12 +259,12 @@ stays, with a smaller Kimo so text never sits on his face.
 
 ```
 src/
-  app/            layout, page, opengraph-image, privacy, terms, support, delete-account
-  content/        copy.ts, launch.ts (the stage switch)
+  app/            layout, page, opengraph-image, sitemap, support, privacy, terms, get
+  content/        copy.ts, launch.ts (the store links), support.ts, privacy.ts, terms.ts
   components/
     kimo/         kimo.tsx, faces.ts
     scene/        sky, clouds, hills, field
-    sections/     hero, inside, closing
+    sections/     top bar, hero, phones, inside, compare, questions, closing
     cards/        track, lend, save, see
     ui/           shadcn
 ```
@@ -222,33 +273,41 @@ src/
 
 ## 8. Steps
 
-**Start here.** Steps 1 to 6 need nothing from anyone.
+### Done
 
-- [x] **1. Base.** Colors, Nunito and the handwritten font, chunky button, page title and description,
-      `copy.ts`. Remove the starter page.
-      _Done when:_ a title and a button on an empty page already look like Koami.
-- [x] **2. Kimo.** The SVG component: hello, cheerful, talking and cheering faces; blink, wave, hop.
-      _Done when:_ he looks the same as in the app, side by side.
-- [x] **3. The scene.** Sky, clouds, hills, field, and Kimo as the rising sun. Fixed behind the page.
-      _Done when:_ it holds up from 360 to 1920 wide, and scrolling stays smooth.
-      **Look at it together before going on:** done, approved on 2026-12-25.
-      Kimo sets behind the hill while you scroll, so text never crosses his face. On phones the second
-      button is hidden to give him room.
-- [x] **4. Hero.** Title, line, buttons, four small Kimos on their pills, each with a move of his own.
-      Kimo holds a sign that counts down once from $66 to $40 for today (the Save card's example, shared in
-      `src/content/example.ts`). Tap him and he hops, laughs and plants sprouts; he cheers for the main button.
-- [x] **5. The four cards.** Track, Lend, Save, See.
-      _Done when:_ texts and sums match what the app shows for the same input.
-- [x] **6. Closing panel and footer,** and the picture shown when the link is shared (a capture of the real
-      scene, `src/app/opengraph-image.png`: take it again when the hero changes). Until step 7 the form sends
-      and keeps nothing, and says so. The footer gets its links in step 8, when the pages exist.
-- [x] **7. Email list:** dropped, see section 3. A finished version is on the `email-list` branch.
-- [ ] **8. Privacy, Terms, Support.** Built, in `src/content/`. The texts are drafts until you approve them,
-      still have to say who runs Koami, and are for an app **without** accounts, backup or AI.
-- [ ] **9. Check:** keyboard, screen reader, contrast, 200% text, Reduce Motion, 360px phones, Lighthouse
-      95+, and every claim against section 2.
-- [x] **10. Go live** on `koami.app`: done early, on 2026-12-25. Vercel project `koami-website`; every push to
-      `main` goes live. DNS is in Cloudflare: two CNAME records, "DNS only". `www` redirects to `koami.app`.
+- [x] **1 to 6.** Base, Kimo, the scene, hero, four cards, closing panel and footer. The scene was approved on
+      2026-12-25.
+- [x] **7. The old way, or Kimo's way.** Live.
+- [x] **8. Domain and hosting.** Vercel project `koami-website`; every push to `main` goes live. DNS is in
+      Cloudflare, "DNS only". `www` redirects to `koami.app`.
+- [x] **9. Questions, Privacy and Terms,** as drafts on the `app-website` branch.
+- **Dropped:** the email list. A finished form is on the `email-list` branch.
+
+### A. Can start now
+
+- [x] **10. The published version.** Take out every "coming soon" and "iPhone first": hero, closing panel,
+      Questions. Both store buttons everywhere, with `#`.
+      _Done when:_ nothing on the site says or hints that the app isn't out.
+- [x] **11. Top bar** with the small "Get Koami" button.
+- [x] **12. A few questions** on the home page. The price answer says "Koami is free" (decision 3).
+- [x] **13. See it on a phone:** frames, lines and the swipe row, with empty screens, hidden until step 15. `pnpm dev` shows it.
+      Pictures go in `src/content/screens.ts`.
+- [ ] **14. Check.** Done on 2026-12-25: keyboard, 200% text, Reduce Motion, phones from 320 wide, Chrome and
+      Firefox, Lighthouse 100 in every category, claims against section 2. **Left:** Safari and a screen
+      reader, on a real iPhone.
+
+### B. Needs something from you first
+
+- [ ] **15. Real screenshots** in step 13's frames, from the release version of the app.
+- [ ] **16. Finish Privacy and Terms:** decisions 1 and 2, then your OK on the texts.
+- [ ] **17. `hello@koami.app` has to receive mail.** It can only send now. Free forwarding in Cloudflare does it.
+
+### C. Launch day
+
+- [ ] **18. Paste the store links** in `launch.ts`. Turn on Safari's App Store bar and `/get`.
+- [ ] **19. New share picture,** so a shared link shows the hero as it is then.
+- [ ] **20. Merge into `main`,** then try every button on koami.app with a real iPhone and a real Android phone.
+- [ ] **21. Start marketing,** with `koami.app` or `koami.app/get` as the link.
 
 ---
 
@@ -256,18 +315,24 @@ src/
 
 If you just say "yes", I use the suggestion.
 
-|       | Question                        | Suggestion                                    | Blocks |
-| ----- | ------------------------------- | --------------------------------------------- | ------ |
-| **1** | Collect emails before release?  | No, decided on 2026-12-25                     | none   |
-| **2** | Where is it hosted?             | Vercel, with the domain staying in Cloudflare | 10     |
-| **3** | Which currency in the examples? | US dollars; the audience is worldwide         | none   |
-| **4** | Contact address?                | `hello@koami.app`                             | 8      |
-| **5** | A Bangla page at launch?        | Later. The app keeps Bangladesh for last      | none   |
+|       | Question                                          | Suggestion                                                                         | Blocks |
+| ----- | ------------------------------------------------- | ---------------------------------------------------------------------------------- | ------ |
+| **1** | Does the first version of the app have accounts?  | No. Everything stays on the phone, and Privacy is written that way now             | 16     |
+| **2** | Who runs Koami? Your name or company, and country | Only you can answer this                                                           | 16     |
+| **3** | What does it cost?                                | Free, as long as Pro isn't sold. Then we can say so in the hero too                | 12     |
+| **4** | What if one store is ready before the other?      | Launch with that one button and add the other the day it's ready                   | 18     |
+| **5** | Count visitors, to see which marketing works?     | Yes, Vercel's own counter without cookies. Privacy has to say so first             | 21     |
+| **6** | What stays on koami.app until launch?             | What's there now. Nobody has the link yet, and the new version replaces it at once | none   |
+
+**Decided:** Vercel for hosting, dollars in the examples, `hello@koami.app` as the address, no waitlist, a
+Bangla version of the site later.
 
 ## 10. Needed from the app side
 
+- **The published version decides what the site says.** If accounts, backup, Ask Kimo, Pro or Leagues are in it,
+  section 2 and Privacy change first, then the pages.
+- **Both stores:** Google wants a new personal account to test with 12 people for 14 days, so Android may come
+  later than iPhone (decision 4).
+- **Clean screenshots** of Home, Loans and Your month. The stores need them too.
 - **The name.** Koami isn't checked in the stores or as a trademark yet (app plan 8.4). Do that before
-  putting money or publicity behind this page.
-- **Changes.** When backup, Ask Kimo, Pro or Leagues become real, section 2 changes first, then the page.
-- **Screenshots are no longer needed** for the page. The app stores will still want clean ones: today's
-  have the debug ribbon and taka-sized amounts with a dollar sign.
+  spending money on marketing.

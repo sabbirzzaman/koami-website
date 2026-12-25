@@ -3,22 +3,22 @@ import { Closing } from "@/components/sections/closing";
 import { Compare } from "@/components/sections/compare";
 import { Hero } from "@/components/sections/hero";
 import { Inside } from "@/components/sections/inside";
+import { Phones } from "@/components/sections/phones";
+import { Questions } from "@/components/sections/questions";
 import { SiteFooter } from "@/components/site-footer";
-import { copy } from "@/content/copy";
+import { TopBar } from "@/components/top-bar";
 
 export default function Home() {
   return (
     <>
       <Scene />
-      <header className="absolute top-5 left-5 sm:left-8">
-        <span className="text-2xl font-black tracking-tight text-primary">
-          {copy.brand}
-        </span>
-      </header>
+      <TopBar overHero />
       <main>
         <Hero />
+        <Phones />
         <Inside />
         <Compare />
+        <Questions />
         <Closing />
       </main>
       <SiteFooter />

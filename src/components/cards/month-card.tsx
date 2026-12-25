@@ -21,11 +21,11 @@ export function MonthCard() {
       tags={month.tags}
     >
       <p className="text-2xl font-black tracking-tight">{month.name}</p>
-      <dl className="mt-3 grid flex-1 content-center gap-4">
+      <ul className="mt-3 grid flex-1 content-center gap-4">
         <Bar name={month.cameIn} amount={example.cameIn} color="bg-primary" />
         <Bar name={month.spent} amount={example.spent} color="bg-[#f59e0b]" />
         <Bar name={month.kept} amount={kept} color="bg-ring" />
-      </dl>
+      </ul>
       <div className="mt-6 flex items-center gap-3 rounded-xl bg-muted px-4 py-3">
         <Kimo face="cheerful" className="w-10 shrink-0" />
         <p className="font-bold text-soft-foreground">{month.note}</p>
@@ -44,10 +44,12 @@ function Bar({
   color: string;
 }) {
   return (
-    <div>
+    <li>
       <div className="flex items-baseline justify-between gap-4 font-bold">
-        <dt className="text-soft-foreground">{name}</dt>
-        <dd className="text-lg font-black tabular-nums">{dollars(amount)}</dd>
+        <span className="text-soft-foreground">{name}</span>
+        <span className="text-lg font-black tabular-nums">
+          {dollars(amount)}
+        </span>
       </div>
       <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-[#eceee9]">
         <div
@@ -55,6 +57,6 @@ function Bar({
           style={{ width: `${(amount / example.cameIn) * 100}%` }}
         />
       </div>
-    </div>
+    </li>
   );
 }

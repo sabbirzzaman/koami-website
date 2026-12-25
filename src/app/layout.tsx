@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat_Brush, Nunito } from "next/font/google";
 import { copy } from "@/content/copy";
-import { launch } from "@/content/launch";
+import { appStoreId } from "@/content/launch";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   // Safari on iPhone shows its own "Open in App Store" bar.
-  ...(launch.appStoreId && { itunes: { appId: launch.appStoreId } }),
+  ...(appStoreId && { itunes: { appId: appStoreId } }),
 };
 
 export const viewport: Viewport = {
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${nunito.variable} ${caveatBrush.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body className="wrap-break-word">{children}</body>
     </html>
   );
 }

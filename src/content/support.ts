@@ -3,16 +3,33 @@ export const support = {
   title: "Questions",
   description: "Quick answers about Koami, and where to write to us.",
   lead: "Kimo answers the ones people ask most.",
-  questions: [
+  /** Also on the home page. */
+  first: [
     {
       ask: "Do I need an account?",
       answer:
         "No. You can use Koami without one, and it works without internet too.",
     },
     {
-      ask: "Why do I add things by hand?",
+      ask: "Does it connect to my bank?",
       answer:
-        "Koami isn’t connected to your bank, so it can’t see what you spend, and it never asks for your bank login. Adding is made to be quick: type the amount, pick what it was for, done.",
+        "No, and it never asks for your bank login. So it can’t see what you spend, and you add it yourself. That’s quick: type the amount, pick what it was for, done.",
+    },
+    {
+      ask: "What does it cost?",
+      answer: "Koami is free.",
+    },
+    {
+      ask: "Where is my data?",
+      answer:
+        "On your phone. You can download a copy or delete everything yourself, on the You tab.",
+    },
+  ],
+  more: [
+    {
+      ask: "Which phones does it work on?",
+      answer:
+        "iPhone and Android. You’ll find Koami in the App Store and on Google Play.",
     },
     {
       ask: "Where does today’s limit come from?",
@@ -53,10 +70,6 @@ export const support = {
       ask: "Which currencies and languages are there?",
       answer:
         "152 currencies, in English and Bangla. If you move, change it under “Country and currency” on the You tab. Nothing is converted.",
-    },
-    {
-      ask: "Is there an Android version?",
-      answer: "iPhone comes first, then Android.",
     },
   ],
 } as const;

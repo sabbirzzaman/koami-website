@@ -1,10 +1,8 @@
-import { cn } from "cn";
-import { buttonVariants } from "@/components/ui/button";
 import { copy } from "@/content/copy";
 import { dollars, example, perDay, savedFrom } from "@/content/example";
 import { Facts } from "./facts";
-import { CheeredLink, TapKimo } from "./hero-actions";
-import { isLaunched, StoreLinks } from "./store-links";
+import { TapKimo } from "./hero-actions";
+import { StoreLinks } from "./store-links";
 
 const saved = savedFrom(example.suggestedPercent);
 const left = perDay(example.cameIn - example.bills - saved);
@@ -40,34 +38,7 @@ export function Hero() {
           </span>
         </p>
 
-        <div className="relative z-10 mt-[clamp(1.25rem,3svh,2rem)] flex w-full max-w-sm flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
-          {isLaunched ? (
-            <>
-              <StoreLinks />
-              <a
-                href="#inside"
-                className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
-                  "hidden sm:inline-flex",
-                )}
-              >
-                {hero.inside}
-              </a>
-            </>
-          ) : (
-            <CheeredLink
-              href="#inside"
-              className={buttonVariants({ size: "lg" })}
-            >
-              {hero.inside}
-            </CheeredLink>
-          )}
-        </div>
-        {!isLaunched && (
-          <p className="mt-4 font-bold text-soft-foreground max-sm:[@media(max-height:620px)]:hidden">
-            {hero.soon}
-          </p>
-        )}
+        <StoreLinks className="relative z-10 mt-[clamp(1.25rem,3svh,2rem)] w-full max-w-sm sm:w-auto sm:max-w-none" />
       </div>
       <TapKimo label={hero.sayHi} />
       <Facts />
