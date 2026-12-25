@@ -3,6 +3,7 @@ import { Closing } from "@/components/sections/closing";
 import { Compare } from "@/components/sections/compare";
 import { Hero } from "@/components/sections/hero";
 import { Inside } from "@/components/sections/inside";
+import { SiteFooter } from "@/components/site-footer";
 import { copy } from "@/content/copy";
 
 export default function Home() {
@@ -20,9 +21,7 @@ export default function Home() {
         <Compare />
         <Closing />
       </main>
-      <footer className="px-5 pt-8 pb-10 text-center font-bold text-soft-foreground">
-        {copy.footer}
-      </footer>
+      <SiteFooter />
     </>
   );
 }

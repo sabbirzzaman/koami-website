@@ -24,8 +24,8 @@ export const copy = {
     /** The sign in words, for screen readers. */
     signInWords: (cameIn: string, bills: string, saved: string, left: string) =>
       `For example, with ${cameIn} in, ${bills} of bills and ${saved} for savings, you have ${left} for today.`,
-    primary: "Tell me when it’s ready",
-    secondary: "See what’s inside",
+    inside: "See what’s inside",
+    soon: "Coming soon to iPhone",
     facts: {
       taps: { number: "2 taps", label: "to add anything" },
       tones: { number: "3 ways", label: "to ask for money back" },
@@ -168,20 +168,25 @@ export const copy = {
   closing: {
     titleStart: "Money, made",
     titleEnd: "friendly",
-    lead: "Koami is coming to iPhone first, then Android. Leave your email and Kimo will tell you when it’s ready.",
-    form: {
-      label: "Your email",
-      placeholder: "you@example.com",
-      submit: "Tell me",
-      /** What the line under the field says. */
-      notes: {
-        idle: "Sign-up opens soon.",
-        missing: "Type your email first.",
-        wrong: "That email doesn’t look right. Check it once more?",
-        closed:
-          "Sign-up isn’t open yet, so your email wasn’t saved. Please come back soon.",
-      },
-    },
+    /** Before the launch, and after it. */
+    soon: "Koami is almost ready. It comes to iPhone first, then Android.",
+    ready: "Start with today’s coffee. Kimo does the adding up.",
+    badge: "Coming soon to the App Store",
+    questions: "Questions? Kimo has answers",
   },
-  footer: "© 2026 Koami",
+  stores: { get: "Get Koami for", ios: "iPhone", android: "Android" },
+  textPages: {
+    updatedOn: "Last changed on",
+    ask: "Something else? Write to",
+    email: "hello@koami.app",
+  },
+  footer: {
+    owner: "© 2026 Koami",
+    label: "More about Koami",
+    links: [
+      { href: "/support", name: "Questions" },
+      { href: "/privacy", name: "Privacy" },
+      { href: "/terms", name: "Terms" },
+    ],
+  },
 } as const;

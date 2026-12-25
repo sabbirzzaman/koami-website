@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat_Brush, Nunito } from "next/font/google";
 import { copy } from "@/content/copy";
+import { launch } from "@/content/launch";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image" },
+  // Safari on iPhone shows its own "Open in App Store" bar.
+  ...(launch.appStoreId && { itunes: { appId: launch.appStoreId } }),
 };
 
 export const viewport: Viewport = {

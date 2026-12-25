@@ -61,14 +61,19 @@ Three wordings to be careful with:
 
 ## 3. What the page is for
 
-**One goal: the main button.** Before release it's "Tell me when it's ready" (email). After release
-it's the App Store badge. The page is built once and a single setting switches it:
+**One goal: the main button.** No waitlist (decided on 2026-12-25): the app should follow soon, and the site
+and the app are marketed together. One file switches the whole site, `src/content/launch.ts`:
 
-| Stage      | Main button                             |
-| ---------- | --------------------------------------- |
-| `waitlist` | Email field                             |
-| `ios`      | App Store badge, plus email for Android |
-| `both`     | Both store badges                       |
+| Filled in      | What the page shows                                            |
+| -------------- | -------------------------------------------------------------- |
+| nothing        | "Coming soon to iPhone"; the main button goes to what's inside |
+| `appStoreId`   | "Get Koami for iPhone", and Safari's own App Store bar         |
+| `playStoreUrl` | "Get Koami for Android" next to it                             |
+
+---------- | --------------------------------------- |
+| `waitlist` | Email field |
+| `ios` | App Store badge, plus email for Android |
+| `both` | Both store badges |
 
 ---
 
@@ -237,8 +242,9 @@ src/
 - [x] **6. Closing panel and footer,** and the picture shown when the link is shared (a capture of the real
       scene, `src/app/opengraph-image.png`: take it again when the hero changes). Until step 7 the form sends
       and keeps nothing, and says so. The footer gets its links in step 8, when the pages exist.
-- [ ] **7. Email list** (decision 1): form, spam protection, thank-you and error states.
-- [ ] **8. Privacy, Terms, Support.** The legal text comes from you.
+- [x] **7. Email list:** dropped, see section 3. A finished version is on the `email-list` branch.
+- [ ] **8. Privacy, Terms, Support.** Built, in `src/content/`. The texts are drafts until you approve them,
+      still have to say who runs Koami, and are for an app **without** accounts, backup or AI.
 - [ ] **9. Check:** keyboard, screen reader, contrast, 200% text, Reduce Motion, 360px phones, Lighthouse
       95+, and every claim against section 2.
 - [x] **10. Go live** on `koami.app`: done early, on 2026-12-25. Vercel project `koami-website`; every push to
@@ -250,13 +256,13 @@ src/
 
 If you just say "yes", I use the suggestion.
 
-|       | Question                        | Suggestion                                        | Blocks |
-| ----- | ------------------------------- | ------------------------------------------------- | ------ |
-| **1** | Collect emails before release?  | Yes, in Resend: already chosen for the app's mail | 7      |
-| **2** | Where is it hosted?             | Vercel, with the domain staying in Cloudflare     | 10     |
-| **3** | Which currency in the examples? | US dollars; the audience is worldwide             | none   |
-| **4** | Contact address?                | `hello@koami.app`                                 | 8      |
-| **5** | A Bangla page at launch?        | Later. The app keeps Bangladesh for last          | none   |
+|       | Question                        | Suggestion                                    | Blocks |
+| ----- | ------------------------------- | --------------------------------------------- | ------ |
+| **1** | Collect emails before release?  | No, decided on 2026-12-25                     | none   |
+| **2** | Where is it hosted?             | Vercel, with the domain staying in Cloudflare | 10     |
+| **3** | Which currency in the examples? | US dollars; the audience is worldwide         | none   |
+| **4** | Contact address?                | `hello@koami.app`                             | 8      |
+| **5** | A Bangla page at launch?        | Later. The app keeps Bangladesh for last      | none   |
 
 ## 10. Needed from the app side
 
