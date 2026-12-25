@@ -3,11 +3,8 @@ import { Kimo } from "@/components/kimo/kimo";
 import { copy } from "@/content/copy";
 import { screens } from "@/content/screens";
 
-const isReady = screens.every(({ image }) => image);
-
 /** Three screens of the app. On a phone they're a row to swipe. */
 export function Phones() {
-  if (!isReady && process.env.NODE_ENV !== "development") return null;
   const { phones } = copy;
 
   return (
@@ -24,7 +21,7 @@ export function Phones() {
         </p>
       </div>
       <div className="mt-2 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pt-24 pb-4 md:justify-center md:gap-12">
-        {screens.map(({ name, line, image }, index) => (
+        {screens.map(({ name, line, alt, image }, index) => (
           <figure
             key={name}
             className="relative w-60 shrink-0 snap-start text-center"
@@ -35,14 +32,14 @@ export function Phones() {
                 className="absolute -top-[5.25rem] left-1/2 w-28 -translate-x-1/2"
               />
             )}
-            <div className="relative grid aspect-[390/844] place-items-center overflow-hidden rounded-[2.25rem] border-[0.5rem] border-foreground bg-muted">
-              {image ? (
-                <Image src={image} alt="" fill sizes="15rem" />
-              ) : (
-                <span className="font-bold text-muted-foreground">
-                  {phones.missing}
-                </span>
-              )}
+            <div className="relative aspect-[390/844] overflow-hidden rounded-[2.25rem] border-[0.5rem] border-foreground bg-muted">
+              <Image
+                src={image}
+                alt={alt}
+                fill
+                sizes="15rem"
+                className="object-cover"
+              />
             </div>
             <figcaption className="mt-4 text-pretty">
               <span className="block text-xl font-black tracking-tight">

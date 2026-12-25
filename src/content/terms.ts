@@ -1,9 +1,9 @@
-/** A draft: it still has to say who runs Koami and which country's law applies. */
+/** Koami isn't a registered company, so don't call it one here. */
 export const terms = {
   title: "Terms",
   description: "What you can expect from Koami, and what it isn’t.",
-  updated: "25 December 2026",
-  lead: "By using Koami you agree to this. We kept it short so you can read it.",
+  updated: "26 December 2026",
+  lead: "These terms are between you and Koami, an independent project. By using the app you agree to them. We kept them short so you can read them.",
   sections: [
     {
       title: "What Koami is",

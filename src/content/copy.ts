@@ -42,7 +42,6 @@ export const copy = {
   phones: {
     title: "This is what you open",
     lead: "One number for today. Everything else is one tap away.",
-    missing: "Screenshot",
   },
   inside: {
     title: "What’s inside",

@@ -7,8 +7,8 @@ export const privacy = {
   title: "Privacy",
   description:
     "What the Koami app and website do with your data, in plain words.",
-  updated: "25 December 2026",
-  lead: "This is about the Koami app and the website koami.app.",
+  updated: "26 December 2026",
+  lead: "This is about the Koami app and the website koami.app. Both are run by Koami, an independent project, and “we” on this page means Koami.",
   sections: [
     {
       title: "In short",
@@ -42,7 +42,7 @@ export const privacy = {
     {
       title: "The app store and email",
       text: [
-        "Apple shows us download numbers. If you chose to share crash reports with app developers, we can see those too, without your name.",
+        "Apple and Google show us download numbers. If you chose to share crash reports with app developers, we can see those too, without your name.",
         "If you write to us, we have your address and your message, and we use them to answer you.",
       ],
     },

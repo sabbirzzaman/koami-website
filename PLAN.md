@@ -112,16 +112,16 @@ glowing borders belong to that site. Ours come from the app: green, off-white, K
 Still a short page. Two parts are new, **the app on a phone** and **a few questions**, because people who can
 download it now want to see it and check the basics first.
 
-| Order | Home page part             | State                                      |
-| ----- | -------------------------- | ------------------------------------------ |
-| 0     | Top bar                    | Built                                      |
-| 1     | Hero                       | Built                                      |
-| 2     | See it on a phone          | Built, hidden until the screenshots are in |
-| 3     | What's inside, four cards  | Built                                      |
-| 4     | The old way, or Kimo's way | Built                                      |
-| 5     | A few questions            | Built; the rest is on `/support`           |
-| 6     | Closing panel              | Built                                      |
-| 7     | Footer                     | Built                                      |
+| Order | Home page part             | State                            |
+| ----- | -------------------------- | -------------------------------- |
+| 0     | Top bar                    | Built                            |
+| 1     | Hero                       | Built                            |
+| 2     | See it on a phone          | Built                            |
+| 3     | What's inside, four cards  | Built                            |
+| 4     | The old way, or Kimo's way | Built                            |
+| 5     | A few questions            | Built; the rest is on `/support` |
+| 6     | Closing panel              | Built                            |
+| 7     | Footer                     | Built                            |
 
 ### Part 0. Top bar
 
@@ -290,15 +290,15 @@ src/
       _Done when:_ nothing on the site says or hints that the app isn't out.
 - [x] **11. Top bar** with the small "Get Koami" button.
 - [x] **12. A few questions** on the home page. The price answer says "Koami is free" (decision 3).
-- [x] **13. See it on a phone:** frames, lines and the swipe row, with empty screens, hidden until step 15. `pnpm dev` shows it.
-      Pictures go in `src/content/screens.ts`.
+- [x] **13. See it on a phone:** frames, lines and the swipe row. Pictures are in `src/content/screens`.
 - [ ] **14. Check.** Done on 2026-12-25: keyboard, 200% text, Reduce Motion, phones from 320 wide, Chrome and
       Firefox, Lighthouse 100 in every category, claims against section 2. **Left:** Safari and a screen
       reader, on a real iPhone.
 
 ### B. Needs something from you first
 
-- [ ] **15. Real screenshots** in step 13's frames, from the release version of the app.
+- [x] **15. Real screenshots** in step 13's frames, taken on the simulator with an example month. Take them again if
+      Home, Loans or Your month change before the release.
 - [ ] **16. Finish Privacy and Terms:** decisions 1 and 2, then your OK on the texts.
 - [ ] **17. `hello@koami.app` has to receive mail.** It can only send now. Free forwarding in Cloudflare does it.
 
@@ -315,14 +315,14 @@ src/
 
 If you just say "yes", I use the suggestion.
 
-|       | Question                                          | Suggestion                                                                         | Blocks |
-| ----- | ------------------------------------------------- | ---------------------------------------------------------------------------------- | ------ |
-| **1** | Does the first version of the app have accounts?  | No. Everything stays on the phone, and Privacy is written that way now             | 16     |
-| **2** | Who runs Koami? Your name or company, and country | Only you can answer this                                                           | 16     |
-| **3** | What does it cost?                                | Free, as long as Pro isn't sold. Then we can say so in the hero too                | 12     |
-| **4** | What if one store is ready before the other?      | Launch with that one button and add the other the day it's ready                   | 18     |
-| **5** | Count visitors, to see which marketing works?     | Yes, Vercel's own counter without cookies. Privacy has to say so first             | 21     |
-| **6** | What stays on koami.app until launch?             | What's there now. Nobody has the link yet, and the new version replaces it at once | none   |
+|       | Question                                         | Suggestion                                                                              | Blocks |
+| ----- | ------------------------------------------------ | --------------------------------------------------------------------------------------- | ------ |
+| **1** | Does the first version of the app have accounts? | No. Everything stays on the phone, and Privacy is written that way now                  | 16     |
+| **2** | Who runs Koami?                                  | Decided 2026-12-26: "Koami". There is no registered company, so no page may call it one | 16     |
+| **3** | What does it cost?                               | Free, as long as Pro isn't sold. Then we can say so in the hero too                     | 12     |
+| **4** | What if one store is ready before the other?     | Launch with that one button and add the other the day it's ready                        | 18     |
+| **5** | Count visitors, to see which marketing works?    | Yes, Vercel's own counter without cookies. Privacy has to say so first                  | 21     |
+| **6** | What stays on koami.app until launch?            | What's there now. Nobody has the link yet, and the new version replaces it at once      | none   |
 
 **Decided:** Vercel for hosting, dollars in the examples, `hello@koami.app` as the address, no waitlist, a
 Bangla version of the site later.
