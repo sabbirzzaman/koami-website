@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { cn } from "cn";
 import { copy } from "@/content/copy";
 import { example, perDay, savedFrom } from "@/content/example";
 import styles from "./sign.module.css";
@@ -12,15 +11,14 @@ const amounts = {
 } as CSSProperties;
 
 /**
- * Counts down once, from all the money to what's left for today, or shows that
- * right away when it's `still`. Whoever uses it says the same in words for
- * screen readers.
+ * Counts down once, from all the money to what's left for today. The hero says
+ * the same in words for screen readers, because the scene is hidden from them.
  */
-export function Sign({ still = false }: { still?: boolean }) {
+export function Sign() {
   const { sign } = copy.hero;
 
   return (
-    <div className={cn(styles.sign, still && styles.still)} style={amounts}>
+    <div className={styles.sign} style={amounts}>
       <div className={styles.board}>
         <span className={styles.amount} />
         <span className={styles.labels}>

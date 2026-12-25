@@ -1,11 +1,13 @@
 import { ChartNoAxesColumn } from "lucide-react";
 import { Kimo } from "@/components/kimo/kimo";
 import { copy } from "@/content/copy";
-import { dollars, month as example } from "@/content/example";
 import { FeatureCard } from "./feature-card";
 import styles from "./month-card.module.css";
 
+const example = { cameIn: 2400, spent: 1035 };
 const kept = example.cameIn - example.spent;
+
+const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 
 export function MonthCard() {
   const { month } = copy;

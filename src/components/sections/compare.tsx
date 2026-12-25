@@ -1,7 +1,7 @@
 import { copy } from "@/content/copy";
-import { CompareDemo } from "./compare-demo";
+import { CompareTable } from "./compare-table";
 
-/** The same question, asked in a chat and looked up in Koami. */
+/** How people keep track now, next to how Koami does it. */
 export function Compare() {
   const { compare } = copy;
 
@@ -13,14 +13,14 @@ export function Compare() {
     >
       <h2
         id="compare-title"
-        className="text-[clamp(2rem,5vw,3rem)] leading-tight font-black tracking-tight"
+        className="text-[clamp(2rem,5vw,3rem)] leading-tight font-black tracking-tight text-balance"
       >
         {compare.title}
       </h2>
       <p className="mt-1 text-lg font-semibold text-soft-foreground sm:text-xl">
         {compare.lead}
       </p>
-      <CompareDemo />
+      <CompareTable />
       <p className="mt-5 text-center text-lg font-bold text-pretty text-soft-foreground">
         {compare.fair}
       </p>

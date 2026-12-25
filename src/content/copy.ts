@@ -105,40 +105,65 @@ export const copy = {
     tags: ["By category", "Search anything", "Weekly check-in"],
   },
   compare: {
-    title: "Ask a chat, or just look",
-    lead: "Pick a question and see both answers.",
-    pick: "Question to compare",
-    chat: "An AI chat",
-    example: "Example",
-    there: "Already there",
-    questions: [
+    title: "The old way, or Kimo’s way",
+    lead: "How do you keep track now?",
+    job: "What you want to do",
+    /** The answers follow the order of `rows`. */
+    ways: [
       {
-        ask: "What can I spend today?",
-        reply:
-          "Happy to help! What came in this month, what are your bills, and how much do you want to save?",
+        pick: "In a notebook",
+        name: "A notebook",
+        answers: [
+          "Write it down, if the notebook is with you",
+          "Add it all up yourself",
+          "Flip back to find the page",
+          "Find the right words yourself",
+          "Go through every page and sort it",
+        ],
       },
       {
-        ask: "Who still owes me money?",
-        reply:
-          "I can help you keep track. Who did you lend to, how much, and when is it due?",
+        pick: "In a spreadsheet",
+        name: "A spreadsheet",
+        answers: [
+          "Open the file, find the row, type it in",
+          "Build the formula and keep it right",
+          "Make another sheet for it",
+          "Write the message yourself",
+          "Set up the categories and the chart",
+        ],
       },
       {
-        ask: "Where did my money go in May?",
-        reply:
-          "Paste what you spent in May and I’ll sort it into categories for you.",
+        pick: "In my head",
+        name: "Your head",
+        answers: [
+          "Nothing to write, easy to forget",
+          "A feeling, mostly",
+          "Hope you both remember",
+          "Keep waiting for a good moment",
+          "“Where did it all go?”",
+        ],
       },
     ],
-    /** Kimo's sign in words, for screen readers. */
-    today: "$40 for today.",
-    /** The app's own words. */
-    back: {
-      title: "Coming back to you",
-      owes: "owes",
-      paid: "paid",
-      due: "Due tomorrow",
-    },
-    went: "Where it went",
-    fair: "AI chats are great for advice. Koami keeps track, so the answer is already there.",
+    rows: [
+      { job: "Add a coffee", koami: "Two taps, or tell Kimo “coffee 4.50”" },
+      {
+        job: "Know what’s left for today",
+        koami: "One number, with bills and savings already taken off",
+      },
+      {
+        job: "Remember who owes you",
+        koami: "Who, how much and when it’s due, in one list",
+      },
+      {
+        job: "Ask for it back",
+        koami: "Kimo writes the reminder, you send it",
+      },
+      {
+        job: "See where the month went",
+        koami: "Sorted by category, on one page",
+      },
+    ],
+    fair: "You still tell Koami what you spend. Kimo does the adding up.",
   },
   closing: {
     titleStart: "Money, made",

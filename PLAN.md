@@ -135,12 +135,11 @@ four pills. **Facts, not user numbers:**
 Tags at the bottom of each card, like the reference: _Works offline_, _Loans both ways_, _Locked pockets_,
 _Bills and paydays_. No links to other pages, so no arrows.
 
-### Part 3. Ask a chat, or just look
+### Part 3. The old way, or Kimo's way
 
-One question, answered twice: an AI chat asks for your numbers first, Koami already has them. Three
-questions to pick: what's left today, who owes you, where May went. **Rules:** no product names, never "AI
-can't", the chat is marked as an example, and Kimo never looks like a chat himself, because Ask Kimo isn't
-real yet.
+A small table like the one on [moneko.io](https://moneko.io/), but against the old ways instead of other
+apps: pick a notebook, a spreadsheet or your head, and see five everyday jobs next to Koami. **Rules:** no
+product names, only what Koami does today, and say that you still enter your spending yourself.
 
 ### Part 4. Closing panel
 
